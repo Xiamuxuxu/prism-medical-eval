@@ -2,8 +2,8 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs"), os = require("node:os"), path = require("node:path");
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "zhiheng-pipe-"));
-process.env.ZHIHENG_DATA = tmp;
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "prism-pipe-"));
+process.env.PRISM_DATA = tmp;
 const store = require("../lib/store.cjs");
 const pipeline = require("../lib/pipeline.cjs");
 const { seed } = require("./fixtures/seed.cjs");

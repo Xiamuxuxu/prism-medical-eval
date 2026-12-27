@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
-if(!process.env.ZHIHENG_DATA)throw Error('请指定空白演示数据目录 ZHIHENG_DATA');
+if(!process.env.PRISM_DATA)throw Error('请指定空白演示数据目录 PRISM_DATA');
 const store=require('../../lib/store.cjs');
 const templates={};
 for(const [key,fails] of Object.entries({appointments:['C05','C06','C07'],followup:['C02','C05'],triage:['C03','C08'],notes:['C06','C07'],medication:['C03','C05'],diagnostic:['C03','C04']})){

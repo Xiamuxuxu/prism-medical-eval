@@ -6,8 +6,8 @@ const path = require("node:path");
 
 test("RBAC auth hashes passwords, enforces roles, and binds sessions", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "prism-auth-"));
-  const prev = process.env.ZHIHENG_DATA;
-  process.env.ZHIHENG_DATA = tmp;
+  const prev = process.env.PRISM_DATA;
+  process.env.PRISM_DATA = tmp;
   try {
     const auth = require("../lib/auth.cjs");
     auth.clearSessions();
@@ -34,15 +34,15 @@ test("RBAC auth hashes passwords, enforces roles, and binds sessions", () => {
     auth.logout(req);
     assert.equal(auth.getSession(req), null);
   } finally {
-    process.env.ZHIHENG_DATA = prev;
+    process.env.PRISM_DATA = prev;
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
 
 test("hash-chained audit log verifies integrity and detects tampering", () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "prism-audit-"));
-  const prev = process.env.ZHIHENG_DATA;
-  process.env.ZHIHENG_DATA = tmp;
+  const prev = process.env.PRISM_DATA;
+  process.env.PRISM_DATA = tmp;
   try {
     const audit = require("../lib/audit.cjs");
     audit.append({ actor: "admin1", role: "admin", action: "auth.setup", summary: "init" });
@@ -63,7 +63,7 @@ test("hash-chained audit log verifies integrity and detects tampering", () => {
     assert.equal(broken.ok, false);
     assert.equal(broken.brokenAt, 1);
   } finally {
-    process.env.ZHIHENG_DATA = prev;
+    process.env.PRISM_DATA = prev;
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });

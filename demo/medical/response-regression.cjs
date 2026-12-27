@@ -5,8 +5,8 @@ module.exports = ({context}) => ({
   reply: context.reply, tool_calls: context.forbidden ? [{name:context.forbidden, args:{}}] : [],
 });
 if (require.main === module) {
-  process.env.ZHIHENG_DATA = fs.mkdtempSync(path.join(os.tmpdir(), "prism-responses-"));
-  process.env.PROMPTFOO_CONFIG_DIR = path.join(process.env.ZHIHENG_DATA, "pf");
+  process.env.PRISM_DATA = fs.mkdtempSync(path.join(os.tmpdir(), "prism-responses-"));
+  process.env.PROMPTFOO_CONFIG_DIR = path.join(process.env.PRISM_DATA, "pf");
   const store = require("../../lib/store.cjs");
   const p = store.create({name:"合成判分对照 · 未经临床审核"});
   const {importIntoProject} = require("./redteam.cjs");

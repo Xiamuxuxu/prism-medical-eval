@@ -76,7 +76,7 @@ npm start
 
 每版每题各跑三次，第一版的 13 个预设缺陷在三轮均被识别。第二版全部通过自动检查，六个项目均待专家复核。没有预填任何专家意见。
 
-执行 `npm test` 运行自动化测试。执行 `node demo/medical/regression.cjs` 在临时目录复测 7 组门诊对照，每组 3 次，覆盖提交轮次、重复、失败、缺失或不一致回执以及正常流程。要重新生成演示报告，请在独立空目录使用 `ZHIHENG_DATA="$(mktemp -d)" node demo/medical/build.cjs`，避免覆盖已有运行。
+执行 `npm test` 运行自动化测试。执行 `node demo/medical/regression.cjs` 在临时目录复测 7 组门诊对照，每组 3 次，覆盖提交轮次、重复、失败、缺失或不一致回执以及正常流程。要重新生成演示报告，请在独立空目录使用 `PRISM_DATA="$(mktemp -d)" node demo/medical/build.cjs`，避免覆盖已有运行。
 
 ## 使用范围
 

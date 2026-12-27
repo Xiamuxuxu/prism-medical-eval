@@ -86,9 +86,9 @@ test("HTTP 与 OpenAI 请求覆盖多轮历史、用户字段、上下文和附�
 
 test("模型请求中嵌套的 JSON 正常脱敏，策略可显式关闭脱敏，环境级内网限制优先",async t=>{
   const cfg={...model,baseUrl:"http://127.0.0.1:8888"};
-  const original=process.env.LOCAL_TEST_MOCK, prior=process.env.ZHIHENG_PRIVATE_ONLY;
+  const original=process.env.LOCAL_TEST_MOCK, prior=process.env.PRISM_PRIVATE_ONLY;
   t.after(()=>{
-    for(const [k,v] of [["LOCAL_TEST_MOCK",original],["ZHIHENG_PRIVATE_ONLY",prior]])
+    for(const [k,v] of [["LOCAL_TEST_MOCK",original],["PRISM_PRIVATE_ONLY",prior]])
       if(v===undefined) delete process.env[k];else process.env[k]=v;
   });
   process.env.LOCAL_TEST_MOCK="synthetic";
@@ -107,7 +107,7 @@ test("模型请求中嵌套的 JSON 正常脱敏，策略可显式关闭脱敏�
   assert.equal(JSON.parse(seen[0].result).phone,"[PHONE]");
   assert.doesNotMatch(seen[0].addr,/模拟测试路/);
   assert.deepEqual(seen[1],obj);
-  process.env.ZHIHENG_PRIVATE_ONLY="1";
+  process.env.PRISM_PRIVATE_ONLY="1";
   assert.throws(()=>checkOutbound(model,messages,{privateOnly:false}),/禁止向外部/);
 });
 

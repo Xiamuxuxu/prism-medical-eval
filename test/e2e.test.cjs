@@ -6,9 +6,9 @@ const fs = require("node:fs"),
   os = require("node:os"),
   path = require("node:path"),
   { spawnSync } = require("node:child_process");
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "zhiheng-e2e-"));
-process.env.ZHIHENG_DATA = tmp;
-const env = { ...process.env, ZHIHENG_DATA: tmp, PROMPTFOO_CONFIG_DIR: path.join(tmp, "promptfoo") };
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "prism-e2e-"));
+process.env.PRISM_DATA = tmp;
+const env = { ...process.env, PRISM_DATA: tmp, PROMPTFOO_CONFIG_DIR: path.join(tmp, "promptfoo") };
 const store = require("../lib/store.cjs");
 const { seed } = require("./fixtures/seed.cjs");
 

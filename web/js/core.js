@@ -1,5 +1,5 @@
 // Shared state, API client, data binding and small view helpers.
-export const SCHEMA = globalThis.ZhihengSchema;
+export const SCHEMA = globalThis.PrismSchema;
 export const S = { projects: [], project: null, route: { pid: null, page: "overview", arg: null }, run: null };
 // Set by app.js: re-render the whole view or only the current page.
 export const hooks = { render: () => {}, refresh: () => {} };

@@ -23,7 +23,7 @@ const privacy = require("./lib/privacy.cjs");
 const guardrails = require("./lib/guardrails.cjs");
 const redteam = require("./demo/medical/redteam.cjs");
 
-const PORT = Number(process.env.ZHIHENG_PORT || 17642);
+const PORT = Number(process.env.PRISM_PORT || 17642);
 const HOSTS = new Set(["127.0.0.1:" + PORT, "localhost:" + PORT]);
 const WEB = path.join(__dirname, "web");
 const TYPES = { ".html": "text/html;charset=utf-8", ".js": "text/javascript;charset=utf-8", ".css": "text/css;charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".txt": "text/plain;charset=utf-8" };
@@ -103,7 +103,7 @@ function startRun(p, input) {
   const child = spawn(process.execPath, args, {
     cwd: __dirname,
     stdio: [key ? "pipe" : "ignore", log, log],
-    env: { ...process.env, ZHIHENG_PORT: String(PORT) },
+    env: { ...process.env, PRISM_PORT: String(PORT) },
   });
   if (key) {
     child.stdin.on("error", () => child.kill());
@@ -189,7 +189,7 @@ async function api(req, res, parts) {
     if (parts[1] === "policy" && method === "GET") {
       const url = new URL(req.url, "http://" + req.headers.host);
       return send(res, 200, {
-        privateOnlyEnv: process.env.ZHIHENG_PRIVATE_ONLY === "1",
+        privateOnlyEnv: process.env.PRISM_PRIVATE_ONLY === "1",
         rules: privacy.RULES.map((r) => ({ key: r.key, label: r.label })),
         endpoint: url.searchParams.get("baseUrl") ? privacy.classifyEndpoint(url.searchParams.get("baseUrl")) : null,
       });

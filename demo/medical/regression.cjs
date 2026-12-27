@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,"../..");
 const dir=fs.mkdtempSync(path.join(os.tmpdir(), 'prism-regression-'));
 process.chdir(root);
 const original=JSON.parse(fs.readFileSync(path.join(root,'data/projects/demo-med-appointments/project.json')));
-process.env.ZHIHENG_DATA=dir;
+process.env.PRISM_DATA=dir;
 process.env.PROMPTFOO_CONFIG_DIR=path.join(dir,'promptfoo');
 const store=require(path.join(root,'lib/store.cjs'));
 const {freeze}=require(path.join(root,'lib/versions.cjs'));
