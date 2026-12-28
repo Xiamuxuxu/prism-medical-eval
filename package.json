@@ -1,0 +1,18 @@
+{
+  "name": "prism-medical-eval",
+  "version": "1.0.0",
+  "description": "棱镜 · 医疗 AI Agent 质量与安全评测平台",
+  "author": "Xiamuxuxu",
+  "repository": "github:Xiamuxuxu/prism-medical-eval",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.cjs",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "promptfoo": "0.128.0"
+  }
+}

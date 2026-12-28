@@ -1,0 +1,63 @@
+:root{--primary:#006a63;--zh-focus-blue:#006b66;--zh-rail:#f4f8f8;--zh-ink:#132c35;--zh-muted:#526b74;--zh-faint:#697f87;--zh-hair:#123c4a17;--zh-edge:#123c4a24;--zh-info-tint:#0d877715;--zh-wash:#0f656607;--zh-wash-strong:#0f656612;--zh-selection:#ace5df;--zh-shadow-focus:0 0 0 3px #147f8066}
+#side .brand{color:#12373e;font-weight:650;margin:6px 8px 26px;gap:12px;text-decoration:none}
+.brand img{width:36px;height:36px}
+.brand small{font-size:12px;font-weight:500;display:block;color:#436b70}
+#side nav a{height:37px;color:#38535e}
+#side nav a.on{background:#dcefeb;color:#00625c;font-weight:600}
+#side nav a:hover{background:#e6f0ef}
+.medNav{margin-bottom:18px}
+#side .projectPick{margin:0 0 4px;border-top:1px solid var(--line);padding-top:16px}
+#side .projectPick select{font-size:13px}
+#side footer small{line-height:1.6}
+#top{font-size:13px;gap:12px}
+.medicalHome{max-width:1280px;margin:6px auto}
+.medTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.medTitle h1{font-size:26px;font-weight:630;line-height:1.35;letter-spacing:.1px}
+.medTitle p{margin:7px 0 0;color:var(--mut);line-height:1.6}
+.medTitle h2,.medRecent h2{font-weight:600}
+.medSection{margin:28px 0 12px}
+.medOptions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.medOption{display:flex;flex-direction:column;align-items:flex-start;position:relative;border:1px solid var(--edge);padding:18px 18px 14px;border-radius:14px;color:var(--ink);gap:5px;background:white}
+.medOption svg{width:27px;height:27px;fill:none;stroke:var(--primary);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
+.medOption:nth-child(2) svg{stroke:#3266af}.medOption:nth-child(3) svg{stroke:#96600e}.medOption:nth-child(4) svg{stroke:#7056a9}
+.medOption b{font-size:17px;line-height:24px}
+.medOption span{color:var(--mut);font-size:13px}
+.medOption small{margin-top:auto;padding-top:9px;font-size:12px}
+.medOption.active,.medOption:hover{text-decoration:none;border-color:#0b887d;background:#f2fbf9}
+.medOption.active{box-shadow:inset 0 0 0 .5px #0b887d}
+.medOption.active:after{content:"✓";position:absolute;top:17px;right:16px;line-height:18px;width:18px;font-size:12px;text-align:center;border-radius:50%;color:white;background:var(--primary)}
+.medBench{display:grid;grid-template-columns:2fr minmax(275px,1fr);gap:18px;margin-top:22px;align-items:start}
+.medRules,.medDemo,.medRecent{border:1px solid var(--edge);border-radius:14px;padding:18px 20px 6px}
+.medRules .medTitle{margin-bottom:14px}
+.medRules details,.medRecent a{border-top:1px solid var(--line)}
+.medRules summary{display:grid;grid-template-columns:38px minmax(125px,.85fr) 1.5fr 12px;gap:10px;align-items:center;padding:14px 0;font-size:13px;cursor:pointer}
+.medRules summary:after{content:"＋";color:#50707a}.medRules details[open] summary:after{content:"−"}
+.medRules summary:hover b,.medRules details[open] b{color:var(--primary)}
+.medRules summary code,.medRules summary span{color:var(--mut)}
+.medRules details div{background:#f5f8f9;padding:8px 14px;border-radius:10px;margin:0 0 16px;font-size:13px;overflow-wrap:anywhere}
+.medDemo{background:#143741;color:white;border:none;padding:22px}
+.medDemo small,.medDemo p{color:#c0d7db;font-size:12px;line-height:1.8}
+.medDemo p{margin:18px 0}
+.medDemo a{color:#bcf4eb}
+.medDemo .demoRun{display:grid;grid-template-columns:1fr auto;align-items:baseline;color:white;gap:10px;margin-top:24px;font-size:13px}
+.demoRun strong{font-size:19px;letter-spacing:.3px}
+.demoRun div{grid-column:1/-1;background:#ffffff24;border-radius:4px;overflow:hidden}
+.demoRun i{display:block;height:7px;background:#6be1ca}
+.demoRun:first-of-type i{background:#9fb9c5}
+.demoLinks{border-top:1px solid #ffffff30;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-top:16px;font-size:13px}
+.medFoot{font-size:12px;line-height:1.65;color:var(--mut);margin:15px 0 30px}
+.medRecent h2{margin-bottom:14px}
+.medRecent a,.medRisk a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0}
+.medRecent b{font-weight:500}
+.medExplain,.medRisk{font-size:13px;line-height:1.65;padding:12px 16px;background:#eef7f6;color:#235452;border-radius:10px;margin-bottom:12px}
+.medRisk{background:var(--rail);color:var(--ink)}
+.medRisk summary{cursor:pointer;font-weight:600}
+.medRisk a{border-bottom:1px solid var(--line)}
+.medRisk p{font-size:12px;color:var(--mut)}
+#newProject .medExplain{margin:-6px 0 0}
+@media(min-width:761px) and (max-width:1250px){:root{--side-w:212px}}
+@media(max-width:1090px){.medOptions{grid-template-columns:repeat(2,1fr)}.medOption{display:grid;grid-template-columns:32px 1fr;gap:3px 12px;padding:13px}.medOption svg{grid-row:1/4;margin:2px 0}.medOption small{padding:0}.medBench{grid-template-columns:1fr}.medDemo{display:grid;grid-template-columns:1fr 1fr;gap:12px 20px}.medDemo .medTitle,.demoLinks,.medDemo p{grid-column:1/-1}.medDemo .demoRun,.medDemo p{margin:0}}
+@media(max-width:760px){.medNav{margin:0}.medExamples{display:none}#side .projectPick{border:0;padding:4px 0}.medicalHome{margin:0}.medTitle h1{font-size:22px}.medSection{margin-top:20px}.medOption span{font-size:12px}.medOption.active:after{top:10px;right:10px}.medRules summary{grid-template-columns:34px 1fr 14px;gap:5px}.medRules summary span{grid-column:2}.medRules summary:after{grid-area:1/3}.medRules,.medRecent{padding:14px 14px 4px}.medBench{margin-top:14px}#top{height:auto;min-height:44px;flex-wrap:wrap;padding-block:6px;gap:5px}}
+@media(max-width:550px){.medOption{display:flex;padding:12px;gap:3px}.medOption svg{width:23px;height:23px}.medOption b{font-size:15px}.medOption small{font-size:11px}.medOptions{gap:9px}.medDemo{display:block}.medDemo .demoRun,.medDemo p{margin:14px 0}.medRules .medTitle{gap:6px}.medRules h2{font-size:15px}.medTitle .btn{font-size:12px}}
+
+.medRecent summary{cursor:pointer;padding:0 0 12px;font-weight:550}
